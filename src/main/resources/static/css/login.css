@@ -60,6 +60,11 @@
 }
 
 .demo-banner {
+  display: none;
+}
+
+.demo-banner--show {
+  display: block;
   margin-bottom: 1.25rem;
   padding: 0.85rem 1rem;
   border-radius: var(--radius-sm);

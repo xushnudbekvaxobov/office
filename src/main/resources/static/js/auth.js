@@ -1,9 +1,9 @@
 import { API_BASE_URL } from './config.js'
 
+document.querySelector('.demo-banner')?.remove()
+
 const loginForm = document.getElementById('loginForm')
 const message = document.getElementById('message')
-
-document.querySelector('.demo-banner')?.remove()
 
 loginForm?.addEventListener('submit', async (e) => {
   e.preventDefault()
