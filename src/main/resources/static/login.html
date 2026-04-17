@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Office System — tizimga kirish" />
+  <title>Kirish — Office System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-bg" aria-hidden="true"></div>
+    <div class="login-card">
+      <div class="login-card__brand">
+        <span class="login-card__icon" aria-hidden="true"></span>
+        <div>
+          <h1>Office System</h1>
+          <p class="login-card__lead">Email va parol bilan kiring</p>
+        </div>
+      </div>
+
+      <div class="demo-banner" role="note">
+        <strong>Demo</strong>
+        <p>Backend ulanganmagan: <code>admin@office.uz</code> / <code>demo123</code> yoki <code>hodim@office.uz</code> / <code>demo123</code></p>
+      </div>
+
+      <form id="loginForm" class="form form--login" novalidate>
+        <label class="field">
+          <span class="field__label">Email</span>
+          <input type="email" id="email" name="email" placeholder="siz@email.uz" required autocomplete="username" />
+        </label>
+        <label class="field">
+          <span class="field__label">Parol</span>
+          <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn--primary btn--block">Kirish</button>
+      </form>
+
+      <p id="message" class="message" role="status"></p>
+    </div>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

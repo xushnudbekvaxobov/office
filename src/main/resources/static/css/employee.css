@@ -1,0 +1,8 @@
+.upload-panel {
+  max-width: 640px;
+}
+
+.form--upload textarea {
+  resize: vertical;
+  min-height: 88px;
+}

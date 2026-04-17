@@ -1,0 +1,28 @@
+🔐 AUTH
+POST   /api/auth/login
+POST   /api/auth/register
+👤 USERS
+GET    /api/users
+GET    /api/users/{id}
+POST   /api/users
+PUT    /api/users/{id}
+DELETE /api/users/{id}
+🏢 DEPARTMENTS
+GET    /api/departments
+GET    /api/departments/{id}
+POST   /api/departments
+PUT    /api/departments/{id}
+DELETE /api/departments/{id}
+📄 DOCUMENT FILES (asosiy)
+POST   /api/documents              // upload document
+GET    /api/documents              // list (filter bilan bo‘lishi mumkin)
+GET    /api/documents/{id}         // single document
+DELETE /api/documents/{id}
+📂 DOCUMENT FILTER (role bo‘yicha)
+GET /api/documents/my             // user yuborgan hujjatlar
+GET /api/documents/pending        // reviewer uchun pending
+GET /api/documents/reviewed       // ko‘rib chiqilganlar
+✅ REVIEW (eng muhim qism)
+POST /api/documents/{id}/approve
+POST /api/documents/{id}/reject
+POST /api/documents/{id}/return

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Office System — tasdiqlash kutayotgan hujjatlar" />
+  <title>Tasdiqlash kutayotganlar — Office System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo sidebar__logo--emp" aria-hidden="true"></span>
+        <div>
+          <strong>Office System</strong>
+          <span class="sidebar__tag">Hodim</span>
+        </div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="employee.html" data-nav="employee">Dashboard</a>
+        <a href="documents.html" data-nav="documents">Yuborgan hujjatlarim</a>
+        <a href="received-documents.html" data-nav="received" class="active">Tasdiqlash kutayotganlar</a>
+        <a href="profile.html" data-nav="profile">Profil</a>
+      </nav>
+      <button type="button" id="uploadDocBtn" class="upload-doc-btn">+ Hujjat yuborish</button>
+      <button type="button" id="logoutBtn" class="logout-btn">Chiqish</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button type="button" id="sidebarToggle" class="menu-btn" aria-label="Menyuni ochish/yopish" aria-expanded="false">
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+        </button>
+        <div class="topbar__titles">
+          <h1>Tasdiqlash kutayotgan hujjatlar</h1>
+          <p class="topbar__sub">Sizga tekshirish uchun yuborilgan hujjatlar</p>
+        </div>
+      </header>
+
+      <section class="panel panel--wide">
+        <div class="filters">
+          <select id="statusFilter">
+            <option value="">Barcha holatlar</option>
+            <option value="PENDING">Kutilmoqda</option>
+            <option value="APPROVED">Tasdiqlangan</option>
+            <option value="REJECTED">Rad etilgan</option>
+          </select>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kimdan</th>
+                <th>Sarlavha</th>
+                <th>Holat</th>
+                <th>Sana</th>
+              </tr>
+            </thead>
+            <tbody id="docsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="docModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Hujjat</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="uploadModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Hujjat yuborish</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="uploadModalForm" class="form form--upload">
+          <label class="field">
+            <span class="field__label">Sarlavha</span>
+            <input type="text" id="modalTitle" placeholder="Masalan: Arizaning nusxasi" required autocomplete="off" />
+          </label>
+          <label class="field">
+            <span class="field__label">Izoh</span>
+            <textarea id="modalDescription" rows="3" placeholder="Qisqa izoh (ixtiyoriy)"></textarea>
+          </label>
+          <div class="field">
+            <span class="field__label">Kimga tekshirtish</span>
+            <div class="custom-select">
+              <input type="text" id="modalReviewerSearch" placeholder="Ism boyicha qidiruv..." autocomplete="off" />
+              <input type="hidden" id="modalReviewerId" />
+              <div id="modalReviewerDropdown" class="dropdown-list"></div>
+            </div>
+          </div>
+          <label class="field field--file">
+            <span class="field__label">Fayl</span>
+            <input type="file" id="modalFile" required />
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">Yuborish</button>
+        </form>
+        <p id="uploadModalMessage" class="message" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/received-documents.js"></script>
+</body>
+</html>

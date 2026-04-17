@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Office System — hodimlar" />
+  <title>Hodimlar — Office System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo" aria-hidden="true"></span>
+        <div>
+          <strong>Office System</strong>
+          <span class="sidebar__tag">Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="admin.html" data-nav="admin">Dashboard</a>
+        <a href="employees.html" data-nav="employees" class="active">Hodimlar</a>
+        <a href="documents.html" data-nav="documents">Hujjatlar</a>
+        <a href="profile.html" data-nav="profile">Profil</a>
+      </nav>
+      <button type="button" id="logoutBtn" class="logout-btn">Chiqish</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button type="button" id="sidebarToggle" class="menu-btn" aria-label="Menyuni ochish/yopish" aria-expanded="false">
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+        </button>
+        <div class="topbar__titles">
+          <h1>Hodimlar</h1>
+          <p class="topbar__sub">Hodimlarni boshqarish</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Yangi hodim</h2>
+        </div>
+        <form id="createUserForm" class="form form--two-col">
+          <label class="field">
+            <span class="field__label">Ism</span>
+            <input type="text" id="first_name" required autocomplete="given-name" placeholder="Ism" />
+          </label>
+          <label class="field">
+            <span class="field__label">Familiya</span>
+            <input type="text" id="last_name" required autocomplete="family-name" placeholder="Familiya" />
+          </label>
+          <label class="field">
+            <span class="field__label">Bo‘lim</span>
+            <select id="department" required>
+              <option value="">Bo'lim tanlang</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Email</span>
+            <input type="email" id="user_email" required autocomplete="email" placeholder="hodim@kompaniya.uz" />
+          </label>
+          <label class="field" style="grid-column: 1 / -1;">
+            <span class="field__label">Parol</span>
+            <input type="password" id="user_password" required autocomplete="new-password" minlength="4" placeholder="Kamida 4 belgi" />
+          </label>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary">Qo‘shish</button>
+          </div>
+        </form>
+        <p id="createUserMessage" class="message" role="status"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Bo'limlar</h2>
+        </div>
+        <form id="addDepartmentForm" class="form">
+          <div class="form-inline">
+            <input type="text" id="newDepartmentName" placeholder="Yangi bo'lim nomi" required />
+            <button type="submit" class="btn btn--primary">Qo'shish</button>
+          </div>
+        </form>
+        <p id="departmentMessage" class="message" role="status"></p>
+        <div id="departmentsList" class="departments-list"></div>
+      </section>
+
+      <section class="panel panel--wide">
+        <div class="panel__head">
+          <h2>Hodimlar ro'yxati</h2>
+          <input type="text" id="searchInput" placeholder="Ism boyicha qidiruv..." class="search-input" />
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>F.I.O</th>
+                <th>Email</th>
+                <th>Bo'lim</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="employeesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="editDeptModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Bo'limni tahrirlash</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editDeptForm" class="form">
+          <input type="hidden" id="editDeptId" />
+          <label class="field">
+            <span class="field__label">Bo'lim nomi</span>
+            <input type="text" id="editDeptName" required />
+          </label>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary">Saqlash</button>
+          </div>
+        </form>
+        <p id="editDeptMessage" class="message" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/users.js"></script>
+</body>
+</html>

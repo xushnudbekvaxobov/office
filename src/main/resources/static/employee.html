@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Office System — hodim paneli" />
+  <title>Hodim — Office System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/employee.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo sidebar__logo--emp" aria-hidden="true"></span>
+        <div>
+          <strong>Office System</strong>
+          <span class="sidebar__tag">Hodim</span>
+        </div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="employee.html" data-nav="employee" class="active">Dashboard</a>
+        <a href="documents.html" data-nav="documents">Yuborgan hujjatlarim</a>
+        <a href="received-documents.html" data-nav="received">Olingan hujjatlar</a>
+        <a href="profile.html" data-nav="profile">Profil</a>
+      </nav>
+      <button type="button" id="logoutBtn" class="logout-btn">Chiqish</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button type="button" id="sidebarToggle" class="menu-btn" aria-label="Menyuni ochish/yopish" aria-expanded="false">
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+        </button>
+        <div class="topbar__titles">
+          <h1>Hodim dashboard</h1>
+          <p class="topbar__sub">Hujjatlaringiz va yuborish formasi</p>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Mening statistikam">
+        <a href="documents.html" class="stat-card stat-card--docs">
+          <h3>Jami</h3>
+          <p class="stat-card__value" id="myTotalDocuments">0</p>
+        </a>
+        <a href="documents.html?status=PENDING" class="stat-card stat-card--pending">
+          <h3>Kutilmoqda</h3>
+          <p class="stat-card__value" id="myPendingDocuments">0</p>
+        </a>
+        <a href="documents.html?status=APPROVED" class="stat-card stat-card--approved">
+          <h3>Tasdiqlangan</h3>
+          <p class="stat-card__value" id="myApprovedDocuments">0</p>
+        </a>
+        <a href="documents.html?status=REJECTED" class="stat-card stat-card--rejected">
+          <h3>Rad etilgan</h3>
+          <p class="stat-card__value" id="myRejectedDocuments">0</p>
+        </a>
+      </section>
+
+      <section class="panel upload-panel">
+        <div class="panel__head">
+          <h2>Hujjat yuborish</h2>
+          <p class="panel__hint">Hujjatni tekshiruvchiga yuborish uchun to'ldiring.</p>
+        </div>
+        <form id="uploadForm" class="form form--upload">
+          <label class="field">
+            <span class="field__label">Sarlavha</span>
+            <input type="text" id="title" name="title" placeholder="Masalan: Arizaning nusxasi" required autocomplete="off" />
+          </label>
+          <label class="field">
+            <span class="field__label">Izoh</span>
+            <textarea id="description" name="description" rows="3" placeholder="Qisqa izoh (ixtiyoriy)"></textarea>
+          </label>
+          <div class="field">
+            <span class="field__label">Kimga tekshirtish</span>
+            <div class="custom-select">
+              <input type="text" id="reviewerSearch" placeholder="Ism boyicha qidiruv..." autocomplete="off" />
+              <input type="hidden" id="reviewerId" />
+              <div id="reviewerDropdown" class="dropdown-list"></div>
+            </div>
+          </div>
+          <label class="field field--file">
+            <span class="field__label">Fayl</span>
+            <input type="file" id="file" name="file" required />
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">Yuborish</button>
+        </form>
+        <p id="uploadMessage" class="message" role="status"></p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/employee.js"></script>
+</body>
+</html>

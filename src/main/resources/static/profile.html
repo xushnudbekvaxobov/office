@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Office System — profil" />
+  <title>Profil — Office System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo" aria-hidden="true"></span>
+        <div>
+          <strong>Office System</strong>
+        </div>
+      </div>
+      <nav id="navLinks" class="sidebar__nav"></nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button type="button" id="sidebarToggle" class="menu-btn" aria-label="Menyuni ochish/yopish" aria-expanded="false">
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+        </button>
+        <div class="topbar__titles">
+          <h1>Mening profilim</h1>
+          <p class="topbar__sub">Shaxsiy ma’lumotlar</p>
+        </div>
+      </header>
+
+      <section class="panel profile-card" id="profileCard">
+        <div id="profileView">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar" aria-hidden="true"></div>
+            <div class="profile-info">
+              <h2 id="profileName"></h2>
+              <p class="profile-role" id="profileRole"></p>
+            </div>
+            <button type="button" id="editBtn" class="btn btn--primary btn--sm">Yangilash</button>
+          </div>
+          <dl class="profile-dl">
+            <div><dt>Email</dt><dd id="profileEmail"></dd></div>
+            <div><dt>Bo'lim</dt><dd id="profileDepartment"></dd></div>
+          </dl>
+        </div>
+        <div id="profileEdit" style="display: none;">
+          <form id="updateProfileForm" class="form">
+            <div class="form--two-col">
+              <label class="field">
+                <span class="field__label">Ism</span>
+                <input type="text" id="updateFirstName" autocomplete="given-name" />
+              </label>
+              <label class="field">
+                <span class="field__label">Familiya</span>
+                <input type="text" id="updateLastName" autocomplete="family-name" />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input type="email" id="updateEmail" autocomplete="email" />
+            </label>
+            <label class="field">
+              <span class="field__label">Yangi parol (ixtiyoriy)</span>
+              <input type="password" id="updatePassword" autocomplete="new-password" placeholder="Bo'sh qoldirsa o'zgartirilmaydi" />
+            </label>
+            <div class="form__actions">
+              <button type="submit" class="btn btn--primary">Saqlash</button>
+              <button type="button" id="cancelEditBtn" class="btn btn--sm" style="background: var(--bg); color: var(--text);">Bekor qilish</button>
+            </div>
+          </form>
+          <p id="updateMessage" class="message" role="status"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="uploadModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Hujjat yuborish</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="uploadModalForm" class="form form--upload">
+          <label class="field">
+            <span class="field__label">Sarlavha</span>
+            <input type="text" id="modalTitle" placeholder="Masalan: Arizaning nusxasi" required autocomplete="off" />
+          </label>
+          <label class="field">
+            <span class="field__label">Izoh</span>
+            <textarea id="modalDescription" rows="3" placeholder="Qisqa izoh (ixtiyoriy)"></textarea>
+          </label>
+          <div class="field">
+            <span class="field__label">Kimga tekshirtish</span>
+            <div class="custom-select">
+              <input type="text" id="modalReviewerSearch" placeholder="Ism boyicha qidiruv..." autocomplete="off" />
+              <input type="hidden" id="modalReviewerId" />
+              <div id="modalReviewerDropdown" class="dropdown-list"></div>
+            </div>
+          </div>
+          <label class="field field--file">
+            <span class="field__label">Fayl</span>
+            <input type="file" id="modalFile" required />
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">Yuborish</button>
+        </form>
+        <p id="uploadModalMessage" class="message" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

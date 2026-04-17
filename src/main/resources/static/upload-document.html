@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Office System — hujjat yuborish" />
+  <title>Hujjat yuborish — Office System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo" aria-hidden="true"></span>
+        <div>
+          <strong>Office System</strong>
+          <span class="sidebar__tag">Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="admin.html" data-nav="admin">Dashboard</a>
+        <a href="employees.html" data-nav="employees">Hodimlar</a>
+        <a href="documents.html" data-nav="documents">Hujjatlar</a>
+        <a href="upload-document.html" data-nav="upload" class="active">Hujjat yuborish</a>
+        <a href="profile.html" data-nav="profile">Profil</a>
+      </nav>
+      <button type="button" id="logoutBtn" class="logout-btn">Chiqish</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button type="button" id="sidebarToggle" class="menu-btn" aria-label="Menyuni ochish/yopish" aria-expanded="false">
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+        </button>
+        <div class="topbar__titles">
+          <h1>Hujjat yuborish</h1>
+          <p class="topbar__sub">Hujjatni tekshiruvchiga yuborish</p>
+        </div>
+      </header>
+
+      <section class="panel upload-panel">
+        <form id="uploadForm" class="form form--upload">
+          <label class="field">
+            <span class="field__label">Sarlavha</span>
+            <input type="text" id="title" placeholder="Masalan: Arizaning nusxasi" required autocomplete="off" />
+          </label>
+          <label class="field">
+            <span class="field__label">Izoh</span>
+            <textarea id="description" rows="3" placeholder="Qisqa izoh (ixtiyoriy)"></textarea>
+          </label>
+          <div class="field">
+            <span class="field__label">Kimga tekshirtish</span>
+            <div class="custom-select">
+              <input type="text" id="reviewerSearch" placeholder="Ism boyicha qidiruv..." autocomplete="off" />
+              <input type="hidden" id="reviewerId" />
+              <div id="reviewerDropdown" class="dropdown-list"></div>
+            </div>
+          </div>
+          <label class="field field--file">
+            <span class="field__label">Fayl</span>
+            <input type="file" id="file" required />
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">Yuborish</button>
+        </form>
+        <p id="uploadMessage" class="message" role="status"></p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/upload-document.js"></script>
+</body>
+</html>
